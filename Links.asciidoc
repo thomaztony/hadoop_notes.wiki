@@ -1,2 +1,3 @@
 http://www.revelytix.com/?q=content/hadoop-ecosystem
+
 http://hortonworks.com/blog/apache-hadoop-yarn-background-and-an-overview/
