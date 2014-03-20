@@ -4,5 +4,12 @@ YARN enables a user to interact with all data in multiple ways simultaneously, m
 
 By separating the original processing engine of Hadoop (MapReduce) from the resource management, many different processing engines can operate simultaneously across a Hadoop cluster.
 
+Data Processing Engines run Natively in Hadoop.
+
+The fundamental idea of MRv2(YARN) is to split up the two major functionalities of the JobTracker namely,
+1) Resource management 
+2) Job scheduling/monitoring
+into separate daemons.
+
 
 
