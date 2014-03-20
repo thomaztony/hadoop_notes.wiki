@@ -1,3 +1,8 @@
 Apache Hadoop YARN is the data operating system for Hadoop 2.0.
-YARN enables a user to interact with all data in multiple ways simultaneously.
+
+YARN enables a user to interact with all data in multiple ways simultaneously, making Hadoop a true multi-use data platform.
+
+By separating the original processing engine of Hadoop (MapReduce) from the resource management, many different processing engines can operate simultaneously across a Hadoop cluster.
+
+
 
