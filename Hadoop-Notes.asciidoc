@@ -1,0 +1,3 @@
+Apache Hadoop YARN is the data operating system for Hadoop 2.0.
+YARN enables a user to interact with all data in multiple ways simultaneously.
+
