@@ -27,6 +27,8 @@ The ResourceManager has two main components:
 1) Scheduler (S) 
 2) ApplicationsManager (ASM)
 
+YARN & MRv2
+-----------
 MapReduce 2.0, or MR2, contains the same execution framework as MapReduce 1.0, but it is built on the scheduling/resource management framework of YARN
 
 YARN, contrary to widespread misconception, is not the same as MapReduce 2.0 (MRv2). Rather, YARN is a general framework which can support multiple instances of distributed processing applications, of which MapReduce 2.0 is one.
