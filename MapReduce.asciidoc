@@ -1,0 +1,27 @@
+MapReduce - The Paradigm
+------------------------
+Essentially, the MapReduce model consists of a first, embarrassingly parallel, map phase where input data is split into discreet chunks to be processed. 
+
+It is followed by the second and final reduce phase where the output of the map phase is aggregated to produce the desired result. 
+
+The simple, and fairly restricted, nature of the programming model lends itself to very efficient and extremely large-scale implementations across thousands of cheap, commodity nodes.
+
+Apache Hadoop MapReduce is the most popular open-source implementation of the MapReduce model.
+
+Lack of data motion 
+-------------------
+Move compute to data and do not move data to the compute node via the network. 
+
+Specifically, the MapReduce tasks can be scheduled on the same physical nodes on which data is resident in HDFS, which exposes the underlying storage layout across the cluster. 
+
+Apache Hadoop MapReduce project itself can be broken down into the following major facets:
+1) MapReduce API for programming the desired MapReduce application
+2) The MapReduce framework, which is the runtime implementation of various phases such as the map phase, the sort/shuffle/merge aggregation and the reduce phase.
+3) The MapReduce system, which is the backend infrastructure required to run the user’s MapReduce application, manage cluster resources, schedule thousands of concurrent jobs etc.
+
+The current Apache Hadoop MapReduce System is composed of the JobTracker, which is the master, and the per-node slaves called TaskTrackers.
+
+
+
+
+
