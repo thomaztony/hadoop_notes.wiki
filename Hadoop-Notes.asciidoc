@@ -15,6 +15,15 @@ The idea is to have a
 1) Global ResourceManager (RM) 
 2) Per-application ApplicationMaster (AM)
 
+An application is either a single job in the classical sense of Map-Reduce jobs or a DAG(Directed Acyclic Group) of jobs
+
+The Global ResourceManager and per-node slave, the NodeManager (NM), form the data-computation framework.
+
+The ResourceManager is the ultimate authority that arbitrates resources among all the applications in the system. 
+
+The per-application ApplicationMaster is, in effect, a framework specific library and is tasked with negotiating resources from the ResourceManager and working with the NodeManager(s) to execute and monitor the tasks. 
+
+
 Drawback of HDFS
 ----------------
 Single Point of Failure (SPOF).
