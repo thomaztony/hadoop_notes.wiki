@@ -8,7 +8,7 @@ YARN essentially do the Cluster Resource Management.
 
 Data Processing Engines run Natively in Hadoop.
 Examples
-* Batch Data Processing - MapReduce \n
+* Batch Data Processing - MapReduce
 * Interactive - Apache Tez
 * Online Data Processing - HBase, Acumulo
 * Real-Time Stream processing - Apache Storm
@@ -25,15 +25,39 @@ The idea is to have a
 
 An application is either a single job in the classical sense of Map-Reduce jobs or a DAG(Directed Acyclic Group) of jobs
 
-The Global ResourceManager and per-node slave, the NodeManager (NM), form the data-computation framework.
+The data-computation framework in Hadoop 2 consists of
+1) The Global ResourceManager 
+2) Per-node slave, the NodeManager (NM).
 
-The ResourceManager is the ultimate authority that arbitrates resources among all the applications in the system. 
+The ResourceManager is the ultimate authority that arbitrates resources among all the applications in the system.
 
 The per-application ApplicationMaster is, in effect, a framework specific library and is tasked with negotiating resources from the ResourceManager and working with the NodeManager(s) to execute and monitor the tasks. 
 
 The ResourceManager has two main components: 
 1) Scheduler (S) 
 2) ApplicationsManager (ASM)
+
+The Scheduler is responsible for allocating resources to the various running applications subject to familiar constraints of capacities, queues etc.
+It performs no monitoring or tracking of status for the application.
+It offers no guarantees on restarting failed tasks either due to application failure or hardware failures.
+The Scheduler performs its scheduling function based the resource requirements of the applications.
+It does so based on the abstract notion of a Resource Container which incorporates elements such as memory, cpu, disk, network etc.
+The Scheduler has a pluggable policy plug-in, which is responsible for partitioning the cluster resources among the various queues, applications etc. 
+The current Map-Reduce schedulers such as the CapacityScheduler and the FairScheduler would be some examples of the plug-in.
+
+The ApplicationsManager is responsible for accepting job-submissions, negotiating the first container for executing the application specific ApplicationMaster and provides the service for restarting the ApplicationMaster container on failure. 
+
+The NodeManager is the per-machine framework agent who is responsible for launching the applications' containers, monitoring their resource usage (cpu, memory, disk, network) and reporting the same to the Scheduler. 
+
+The per-application ApplicationMaster has the responsibility of negotiating appropriate resource containers from the Scheduler, tracking their status and monitoring for progress.
+
+
+
+
+
+
+
+
 
 YARN & MRv2
 -----------
