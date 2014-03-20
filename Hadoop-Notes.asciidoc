@@ -1,12 +1,12 @@
 Apache Hadoop YARN is the data operating system for Hadoop 2.0.
 
-YARN enables a user to interact with all data in multiple ways simultaneously, making Hadoop a true multi-use data platform.
+YARN(Yet Another Resource Negotiator) enables a user to interact with all data in multiple ways simultaneously, making Hadoop a true multi-use data platform.
 
 By separating the original processing engine of Hadoop (MapReduce) from the resource management, many different processing engines can operate simultaneously across a Hadoop cluster.
 
 Data Processing Engines run Natively in Hadoop.
 
-The fundamental idea of MRv2(YARN) is to split up the two major functionalities of the JobTracker namely,
+The fundamental idea of YARN is to split up the two major functionalities of the JobTracker namely,
 1) Resource management 
 2) Job scheduling/monitoring
 into separate daemons.
@@ -23,12 +23,21 @@ The ResourceManager is the ultimate authority that arbitrates resources among al
 
 The per-application ApplicationMaster is, in effect, a framework specific library and is tasked with negotiating resources from the ResourceManager and working with the NodeManager(s) to execute and monitor the tasks. 
 
+The ResourceManager has two main components: 
+1) Scheduler (S) 
+2) ApplicationsManager (ASM)
+
+MapReduce 2.0, or MR2, contains the same execution framework as MapReduce 1.0, but it is built on the scheduling/resource management framework of YARN
+
+YARN, contrary to widespread misconception, is not the same as MapReduce 2.0 (MRv2). Rather, YARN is a general framework which can support multiple instances of distributed processing applications, of which MapReduce 2.0 is one.
 
 Drawback of HDFS
 ----------------
 Single Point of Failure (SPOF).
 Currently the most comprehensive solution to this problem comes from MapR 
 MapR has developed a "distributed NameNode," where the HDFS metadata is distributed across the cluster in "Containers," which are tracked by the Container Location Database (CLDB).
+
+
 
 
 
