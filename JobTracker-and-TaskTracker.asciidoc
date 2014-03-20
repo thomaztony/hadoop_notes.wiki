@@ -1,0 +1,2 @@
+At the cluster level, the MapReduce processes are divided between two applications, JobTracker and TaskTracker. 
+JobTracker runs on only 1 node of the cluster, while TaskTracker runs on every slave node in the cluster
