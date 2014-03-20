@@ -2,9 +2,17 @@ Apache Hadoop YARN is the data operating system for Hadoop 2.0.
 
 YARN(Yet Another Resource Negotiator) enables a user to interact with all data in multiple ways simultaneously, making Hadoop a true multi-use data platform.
 
-By separating the original processing engine of Hadoop (MapReduce) from the resource management, many different processing engines can operate simultaneously across a Hadoop cluster.
+By separating the original processing engine of Hadoop(MapReduce) from the resource management, many different processing engines can operate simultaneously across a Hadoop cluster.
+
+YARN essentially do the Cluster Resource Management.
 
 Data Processing Engines run Natively in Hadoop.
+Examples
+* Batch Data Processing - MapReduce
+* Interactive - Apache Tez
+* Online Data Processing - HBase, Acumulo
+* Real-Time Stream processing - Apache Storm
+* Others
 
 The fundamental idea of YARN is to split up the two major functionalities of the JobTracker namely,
 1) Resource management 
@@ -32,13 +40,6 @@ YARN & MRv2
 MapReduce 2.0, or MR2, contains the same execution framework as MapReduce 1.0, but it is built on the scheduling/resource management framework of YARN
 
 YARN, contrary to widespread misconception, is not the same as MapReduce 2.0 (MRv2). Rather, YARN is a general framework which can support multiple instances of distributed processing applications, of which MapReduce 2.0 is one.
-
-Drawback of HDFS
-----------------
-Single Point of Failure (SPOF).
-Currently the most comprehensive solution to this problem comes from MapR 
-MapR has developed a "distributed NameNode," where the HDFS metadata is distributed across the cluster in "Containers," which are tracked by the Container Location Database (CLDB).
-
 
 
 
