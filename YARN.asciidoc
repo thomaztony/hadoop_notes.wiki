@@ -8,11 +8,11 @@ YARN essentially do the Cluster Resource Management.
 
 Data Processing Engines run Natively in Hadoop.
 Examples
-* Batch Data Processing - MapReduce
-* Interactive - Apache Tez
-* Online Data Processing - HBase, Acumulo
-* Real-Time Stream processing - Apache Storm
-* Others
+Batch Data Processing - MapReduce
+Interactive - Apache Tez
+Online Data Processing - HBase, Acumulo
+Real-Time Stream processing - Apache Storm
+Others
 
 The fundamental idea of YARN is to split up the two major functionalities of the JobTracker namely,
 1) Resource management 
