@@ -11,5 +11,14 @@ The fundamental idea of MRv2(YARN) is to split up the two major functionalities 
 2) Job scheduling/monitoring
 into separate daemons.
 
+The idea is to have a 
+1) Global ResourceManager (RM) 
+2) Per-application ApplicationMaster (AM)
+
+Drawback of HDFS
+================
+Single Point of Failure (SPOF).
+Currently the most comprehensive solution to this problem comes from MapR, one of the major Hadoop distributors. MapR has developed a "distributed NameNode," where the HDFS metadata is distributed across the cluster in "Containers," which are tracked by the Container Location Database (CLDB).
+
 
 
