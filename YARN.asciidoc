@@ -21,7 +21,7 @@ Examples
 * Others
 
 The fundamental idea of YARN is to split up the two major functionalities of the JobTracker namely,
-1) Resource management 
+1) Global resource management 
 2) Job scheduling/monitoring
 into separate daemons.
 
@@ -37,9 +37,13 @@ The data-computation framework in Hadoop 2 consists of
 
 The ResourceManager is the ultimate authority that arbitrates resources among all the applications in the system. The ResourceManager is, primarily, a pure scheduler. In essence, it’s strictly limited to arbitrating available resources in the system among the competing applications 
 
+The Global ResourceManager is the ultimate authority that arbitrates resources among all the applications in the system.
+
 The YARN Resource Manager service is the central controlling authority for resource management and makes allocation decisions. It exposes a Scheduler API that is specifically designed to negotiate resources and not schedule tasks. To allow for different policy constraints the ResourceManager has a pluggable scheduler that allows for different algorithms such as capacity and fair scheduling to be used as necessary.
 
 The per-application ApplicationMaster is, in effect, a framework specific library and is tasked with negotiating resources from the ResourceManager and working with the NodeManager(s) to execute and monitor the tasks. 
+
+The ResourceManager has a pluggable Scheduler, which is responsible for allocating resources to the various running applications subject to familiar constraints of capacities, queues etc. 
 
 The ResourceManager has two main components: 
 1) Scheduler (S) 
@@ -60,6 +64,10 @@ Currently, there are two sharing policies 1) fair scheduling 2) capacity schedul
 
 Thus, the API reflects the Resource Manager’s role as the resource allocator. This API design is also crucial for Resource Manager scalability because it limits the complexity of the operations to the size of the cluster and not the size of the tasks running on the cluster.
 
+Scheduler API is specifically designed to negotiate resources and not schedule tasks. 
+The Scheduler is a pure scheduler in the sense that it performs no monitoring or tracking of status for the application, offering no guarantees on restarting failed tasks either due to application failure or hardware failures. The Scheduler performs its scheduling function based on the resource requirements of the applications; it does so based on the abstract notion of a Resource Container which incorporates resource elements such as memory, cpu, disk, network etc.
+
+
 The actual task scheduling decisions are delegated to the application manager that runs the application logic. It decides when, where and how many tasks to run within the resources allocated to it. It has the flexibility to choose its locality, co-scheduling, co-location and other scheduling strategies.
 
 Fundamentally, YARN resource scheduling is a 2-step framework with resource allocation done by YARN and task scheduling done by the application. This allows YARN to be a generic compute platform while still allowing flexibility of scheduling strategies.
@@ -67,45 +75,12 @@ Fundamentally, YARN resource scheduling is a 2-step framework with resource allo
 The ApplicationsManager is responsible for accepting job-submissions, negotiating the first container for executing the application specific ApplicationMaster and provides the service for restarting the ApplicationMaster container on failure. 
 
 
-The NodeManager is the per-machine framework agent who is responsible for launching the applications' containers, monitoring their resource usage (cpu, memory, disk, network) and reporting the same to the Scheduler. NodeManager takes direction from the ResourceManager and is responsible for managing resources available on a single node.
-
-The per-application ApplicationMaster has the responsibility of negotiating appropriate resource containers from the Scheduler, tracking their status and monitoring for progress. 
-
-The ApplicationMaster is, in effect, an instance of a framework-specific library and is responsible for negotiating resources from the ResourceManager and working with the NodeManager(s) to execute and monitor the containers and their resource consumption.
-
-Illustration 2
---------------
-
-The fundamental idea of YARN is to split up the two major responsibilities of the JobTracker 
-1) Resource Management 
-2) Job scheduling/monitoring 
-into separate daemons namely - 
-1) Global ResourceManager 
-2) Per-application ApplicationMaster (AM).
-
-The Global ResourceManager is the ultimate authority that arbitrates resources among all the applications in the system.
-
-The per-application ApplicationMaster is, in effect, a framework specific entity and is tasked with negotiating resources from the Global ResourceManager and working with the NodeManager(s) to execute and monitor the component tasks.
-
-The ResourceManager has a pluggable Scheduler, which is responsible for allocating resources to the various running applications subject to familiar constraints of capacities, queues etc. 
-
-Scheduler API is specifically designed to negotiate resources and not schedule tasks. 
-The Scheduler is a pure scheduler in the sense that it performs no monitoring or tracking of status for the application, offering no guarantees on restarting failed tasks either due to application failure or hardware failures. The Scheduler performs its scheduling function based on the resource requirements of the applications; it does so based on the abstract notion of a Resource Container which incorporates resource elements such as memory, cpu, disk, network etc.
-
-The NodeManager is the per-machine slave, which is responsible for launching the applications’ containers, monitoring their resource usage (cpu, memory, disk, network) and reporting the same to the ResourceManager.
+The NodeManager is the per-machine slave(framework agent) who is responsible for launching the applications' containers, monitoring their resource usage (cpu, memory, disk, network) and reporting the same to the Scheduler. NodeManager takes direction from the ResourceManager and is responsible for managing resources available on a single node.
 
 The per-application ApplicationMaster has the responsibility of negotiating appropriate resource containers from the Scheduler, tracking their status and monitoring for progress. From the system perspective, the ApplicationMaster itself runs as a normal container.
 
 
-
-
-
-
-
-
-
-
-
+The per-application ApplicationMaster is, in effect, an instance of a framework-specific library and is responsible for negotiating resources from the Global ResourceManager and working with the NodeManager(s) to execute and monitor the component tasks(containers and their resource consumption).
 
 YARN & MRv2
 -----------
