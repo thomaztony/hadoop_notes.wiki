@@ -81,15 +81,3 @@ The per-application ApplicationMaster has the responsibility of negotiating appr
 
 
 The per-application ApplicationMaster is, in effect, an instance of a framework-specific library and is responsible for negotiating resources from the Global ResourceManager and working with the NodeManager(s) to execute and monitor the component tasks(containers and their resource consumption).
-
-YARN & MRv2
------------
-MapReduce 2.0, or MR2, contains the same execution framework as MapReduce 1.0, but it is built on the scheduling/resource management framework of YARN
-
-YARN, contrary to widespread misconception, is not the same as MapReduce 2.0 (MRv2). Rather, YARN is a general framework which can support multiple instances of distributed processing applications, of which MapReduce 2.0 is one.
-
-
-
-
-
-
