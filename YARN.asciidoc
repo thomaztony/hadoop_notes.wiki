@@ -10,6 +10,8 @@ YARN(Yet Another Resource Negotiator) enables a user to interact with all data i
 
 By separating the original processing engine of Hadoop(MapReduce) from the resource management, many different processing engines can operate simultaneously across a Hadoop cluster.
 
+In the YARN design, MapReduce is just one application framework; the design permits building and deploying distributed applications using other frameworks. For example, Hadoop 0.23 ships with a Distributed Shell application that permits running a shell script on multiple nodes on the YARN cluster
+
 YARN essentially do the Cluster Resource Management.
 
 Data Processing Engines run Natively in Hadoop.
@@ -46,8 +48,10 @@ The per-application ApplicationMaster is, in effect, a framework specific librar
 The ResourceManager has a pluggable Scheduler, which is responsible for allocating resources to the various running applications subject to familiar constraints of capacities, queues etc. 
 
 The ResourceManager has two main components: 
-1) Scheduler (S) 
-2) ApplicationsManager (ASM)
+
+1) Scheduler (S) - > A pluggable Scheduler, which manages and enforces the resource scheduling policy in the cluster.
+
+2) ApplicationsManager (ASM) - > which manages running Application Masters in the cluster, i.e., it is responsible for starting application masters and for monitoring and restarting them on different nodes in case of failures
 
 Scheduler API is specifically designed to negotiate resources and not schedule tasks. 
 Applications can request resources at different layers of the cluster topology such as nodes, racks etc. The scheduler determines how much and where to allocate based on resource availability and the configured sharing policy.
@@ -67,17 +71,30 @@ Thus, the API reflects the Resource Manager’s role as the resource allocator. 
 Scheduler API is specifically designed to negotiate resources and not schedule tasks. 
 The Scheduler is a pure scheduler in the sense that it performs no monitoring or tracking of status for the application, offering no guarantees on restarting failed tasks either due to application failure or hardware failures. The Scheduler performs its scheduling function based on the resource requirements of the applications; it does so based on the abstract notion of a Resource Container which incorporates resource elements such as memory, cpu, disk, network etc.
 
-
 The actual task scheduling decisions are delegated to the application manager that runs the application logic. It decides when, where and how many tasks to run within the resources allocated to it. It has the flexibility to choose its locality, co-scheduling, co-location and other scheduling strategies.
 
 Fundamentally, YARN resource scheduling is a 2-step framework with resource allocation done by YARN and task scheduling done by the application. This allows YARN to be a generic compute platform while still allowing flexibility of scheduling strategies.
 
 The ApplicationsManager is responsible for accepting job-submissions, negotiating the first container for executing the application specific ApplicationMaster and provides the service for restarting the ApplicationMaster container on failure. 
 
+The NodeManager is the per-machine slave(framework agent that manages the user processes on that machine) who is responsible for launching the applications' containers, monitoring their resource usage (cpu, memory, disk, network) and reporting the same to the Scheduler. NodeManager takes direction from the ResourceManager and is responsible for managing resources available on a single node.
 
-The NodeManager is the per-machine slave(framework agent) who is responsible for launching the applications' containers, monitoring their resource usage (cpu, memory, disk, network) and reporting the same to the Scheduler. NodeManager takes direction from the ResourceManager and is responsible for managing resources available on a single node.
+The design also allows plugging long-running auxiliary services to the NM; these are application-specific services, specified as part of the configuration, and loaded by the NM during startup. For MapReduce applications on YARN, shuffle is a typical auxiliary service loaded by the NMs. Note that, in Hadoop versions prior to 0.23, shuffle was part of the TaskTracker.  
 
 The per-application ApplicationMaster has the responsibility of negotiating appropriate resource containers from the Scheduler, tracking their status and monitoring for progress. From the system perspective, the ApplicationMaster itself runs as a normal container.
 
-
 The per-application ApplicationMaster is, in effect, an instance of a framework-specific library and is responsible for negotiating resources from the Global ResourceManager and working with the NodeManager(s) to execute and monitor the component tasks(containers and their resource consumption).
+
+In a YARN cluster at any given time, there will be as many running Application Masters as there are applications (jobs).
+
+Each AM(Application Master) manages the application’s individual tasks (each task run in a container in each node) like starting, monitoring and restarting in case of failures.
+
+The AM acquires such containers from the RM’s Scheduler before contacting the corresponding NMs to start the application’s individual tasks.  These Containers can be roughly compared to Map/Reduce slots in previous Hadoop versions. However the resource allocation model in Hadoop-0.23 is more optimized from a cluster utilization perspective.
+
+Resource Allocation Model:
+--------------------------
+
+In earlier Hadoop versions, each node in the cluster was statically assigned the capability of running a predefined number of Map slots and a predefined number of Reduce slots. The slots could not be shared between Maps and Reduces. This static allocation of slots wasn’t optimal since slot requirements vary during the MR job life cycle (typically, there is a demand for Map slots when the job starts, as opposed to the need for Reduce slots towards the end). Practically, in a real cluster, where jobs are randomly submitted and each has its own Map/Reduce slots requirement, having an optimal utilization of the cluster was hard, if not impossible.
+
+
+
