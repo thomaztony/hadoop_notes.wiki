@@ -14,12 +14,23 @@ Move compute to data and do not move data to the compute node via the network.
 
 Specifically, the MapReduce tasks can be scheduled on the same physical nodes on which data is resident in HDFS, which exposes the underlying storage layout across the cluster. 
 
+This significantly reduces the network I/O patterns and keeps most of the I/O on the local disk or within the same rack - a core advantage.
+
 Apache Hadoop MapReduce project itself can be broken down into the following major facets:
 1) MapReduce API for programming the desired MapReduce application
 2) The MapReduce framework, which is the runtime implementation of various phases such as the map phase, the sort/shuffle/merge aggregation and the reduce phase.
 3) The MapReduce system, which is the backend infrastructure required to run the user’s MapReduce application, manage cluster resources, schedule thousands of concurrent jobs etc.
 
 The current Apache Hadoop MapReduce System is composed of the JobTracker, which is the master, and the per-node slaves called TaskTrackers.
+
+JobTracker and TaskTracker
+--------------------------
+
+The JobTracker is responsible for 
+
+- Resource management (managing the worker nodes i.e. TaskTrackers)
+- Tracking resource consumption/availability,
+- Job life-cycle management (scheduling individual tasks of the job, tracking progress, providing fault-tolerance for tasks etc).
 
 
 
