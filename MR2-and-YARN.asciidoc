@@ -76,9 +76,25 @@ Illustration 2
 The fundamental idea of YARN is to split up the two major responsibilities of the JobTracker 
 1) Resource Management 
 2) Job scheduling/monitoring 
-into separate daemons: 
+into separate daemons namely - 
 1) Global ResourceManager 
 2) Per-application ApplicationMaster (AM).
+
+The Global ResourceManager is the ultimate authority that arbitrates resources among all the applications in the system.
+
+The per-application ApplicationMaster is, in effect, a framework specific entity and is tasked with negotiating resources from the Global ResourceManager and working with the NodeManager(s) to execute and monitor the component tasks.
+
+The ResourceManager has a pluggable Scheduler, which is responsible for allocating resources to the various running applications subject to familiar constraints of capacities, queues etc. 
+
+Scheduler API is specifically designed to negotiate resources and not schedule tasks. 
+The Scheduler is a pure scheduler in the sense that it performs no monitoring or tracking of status for the application, offering no guarantees on restarting failed tasks either due to application failure or hardware failures. The Scheduler performs its scheduling function based on the resource requirements of the applications; it does so based on the abstract notion of a Resource Container which incorporates resource elements such as memory, cpu, disk, network etc.
+
+The NodeManager is the per-machine slave, which is responsible for launching the applications’ containers, monitoring their resource usage (cpu, memory, disk, network) and reporting the same to the ResourceManager.
+
+The per-application ApplicationMaster has the responsibility of negotiating appropriate resource containers from the Scheduler, tracking their status and monitoring for progress. From the system perspective, the ApplicationMaster itself runs as a normal container.
+
+
+
 
 
 
