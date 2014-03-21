@@ -1,0 +1,5 @@
+Apache Hadoop consists of the followng projects
+- Hadoop Common (Core libraries)
+- Hadoop HDFS (storage)
+- Hadoop MapReduce
+- Hadoop YARN (previously part of Hadoop MapReduce)
