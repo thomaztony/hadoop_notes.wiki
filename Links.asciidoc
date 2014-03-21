@@ -1,5 +1,18 @@
 http://www.revelytix.com/?q=content/hadoop-ecosystem/
 
-http://hortonworks.com/blog/apache-hadoop-yarn-background-and-an-overview/
+http://hortonworks.com/blog/introducing-apache-hadoop-yarn/
 
 http://hortonworks.com/blog/philosophy-behind-yarn-resource-management/
+
+http://hortonworks.com/blog/apache-hadoop-yarn-background-and-an-overview/
+
+http://hortonworks.com/blog/apache-hadoop-yarn-concepts-and-applications/
+
+http://blog.cloudera.com/blog/2012/02/mapreduce-2-0-in-hadoop-0-23/
+
+https://issues.apache.org/jira/secure/attachment/12486023/MapReduce_NextGen_Architecture.pdf
+
+
+
+
+
