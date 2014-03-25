@@ -21,6 +21,22 @@ Dremel for ad hoc analytics. Google and the Hadoop ecosystem worked very hard to
 In stark contrast, many BI/analytics queries are fundamentally ad hoc, interactive, low-latency analyses. Not only is writing map and reduce workflows prohibitive for many analysts, but waiting minutes for jobs to start and hours for workflows to complete is not conducive to the interactive experience. Therefore, Google invented Dremel (now exposed as the BigQuery product) as a purpose-built tool to allow analysts to scan over petabytes of data in seconds to answer ad hoc queries and, presumably, power compelling visualizations.
 
 
+Google Spanner
+--------------
+Spanner is Google's globally distributed relational database management system (RDBMS), the successor to BigTable.
+
+BigTable is a compressed, high performance, and proprietary data storage system built on Google File System
+Google claims it is not a pure relational system because each table must have a primary key.
+
+The Google F1 SQL database management system (DBMS) is built on it, and replaces Google’s custom MySQL.
+
+Described as a **NewSQL ** platform, it is used internally within their infrastructure as part of the Google platform.
+
+Google's Spanner RDBMS is layered on an implementation of BigTable with a Paxos group for two-phase commits to each tablet. Google F1 was built using Spanner to replace an implementation based on MySQL.
+
+BigTable maps two arbitrary string values (row key and column key) and timestamp (hence three-dimensional mapping) into an associated arbitrary byte array. It is not a relational database and can be better defined as a sparse, distributed multi-dimensional sorted map. BigTable is designed to scale into the petabyte range across "hundreds or thousands of machines, and to make it easy to add more machines to the system and automatically start taking advantage of those resources without any reconfiguration".
+
+
 
 
 
