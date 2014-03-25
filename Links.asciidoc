@@ -12,6 +12,10 @@ http://blog.cloudera.com/blog/2012/02/mapreduce-2-0-in-hadoop-0-23/
 
 https://issues.apache.org/jira/secure/attachment/12486023/MapReduce_NextGen_Architecture.pdf
 
+http://vision.cloudera.com/23738/
+
+
+
 
 
 
