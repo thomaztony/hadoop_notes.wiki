@@ -14,7 +14,7 @@ https://issues.apache.org/jira/secure/attachment/12486023/MapReduce_NextGen_Arch
 
 Future of Data(Doug Cutting) - http://vision.cloudera.com/23738/
 
-Tom White - Disk has become tape - https://weblogs.java.net/blog/tomwhite/archive/2008/03/disks_have_beco.html
+Tom White - Disk have become tapes - https://weblogs.java.net/blog/tomwhite/archive/2008/03/disks_have_beco.html
 
 Post Hadoop Era 
 ----------------
