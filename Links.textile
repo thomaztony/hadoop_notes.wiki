@@ -22,6 +22,11 @@ http://gigaom.com/2012/07/07/why-the-days-are-numbered-for-hadoop-as-we-know-it/
 http://research.google.com/pubs/pub38125.html
 
 
+Oracle Solaris
+--------------
+
+https://blogs.oracle.com/vreality/entry/how_to_set_up_a2
+
 
 
 
