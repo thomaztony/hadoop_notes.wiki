@@ -31,7 +31,7 @@ Lambda architecture
 -------------------
 https://www.google.co.in/search?q=lambda+architecture&biw=1366&bih=667&tbm=isch&tbo=u&source=univ&sa=X&ei=TC_jVJieK9eGuASi04DQBw&sqi=2&ved=0CDIQsAQ#imgdii=_&imgrc=5P-YvRZ6_b6WhM%253A%3BEfbvd_Y1PjY3gM%3Bhttps%253A%252F%252Fraw.githubusercontent.com%252Fbuildoop%252Fbuildoop.github.io%252Fmaster%252Fimages%252Flambda-usecase.jpg%3Bhttp%253A%252F%252Flambda-architecture.net%252Fplatforms%252F2014-06-22-buildoop-package-lambda-tool%252F%3B960%3B720
 
-
+https://www.google.co.in/search?tbm=isch&tbs=rimg%3ACV5HxLmVqt-NIjjhBYLEZXYRTiWRrA9NKktsE5z7J-IIeOzWO5Ig2kLiyJyFWTSXZPoIguMMrt7zM_1s87TwD6KUUvCoSCeEFgsRldhFOEYY9MI1C3QBvKhIJJZGsD00qS2wRTJO-zJP_1oU4qEgkTnPsn4gh47BGmCrzr8ZbaSCoSCdY7kiDaQuLIEWF4iQfdzkvOKhIJnIVZNJdk-ggRbFHcABpZru4qEgmC4wyu3vMz-xGHt4MH2_1p2rCoSCTztPAPopRS8EazelUaAtZDR&q=lambda%20architecture&ei=SzDjVJXzI8y1uQS-i4HIBQ&ved=0CAkQ9C8wAA#imgdii=_&imgrc=JZGsD00qS2yO2M%253A%3BTJO-zJP_oU7B7M%3Bhttps%253A%252F%252Fcamo.githubusercontent.com%252Fcd739de3fc70250fc216f27f04adab49232ecf66%252F68747470733a2f2f7261772e6769746875622e636f6d2f77696b692f4f72797850726f6a6563742f6f7279782f4172636869746563747572652e706e67%3Bhttps%253A%252F%252Fgithub.com%252FOryxProject%252Foryx%3B592%3B292
 
 
 
